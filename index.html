@@ -26,6 +26,17 @@
   h2 { font-size:20px; color:var(--navy); margin:34px 0 4px; }
   h2 .n { color:var(--mute); font-weight:400; font-size:15px; margin-left:8px; }
   .lead { color:var(--mute); font-size:14.5px; margin:0 0 14px; }
+  .argue { background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy);
+           border-radius:0 8px 8px 0; padding:14px 16px; margin:0 0 16px; font-size:14.5px; }
+  .argue b { color:var(--navy); }
+  .cite { color:var(--mute); font-size:13px; }
+  .argue a { color:var(--navy); font-weight:600; text-decoration:none; }
+  .argue a:hover { text-decoration:underline; }
+  ol.refs { background:var(--card); border:1px solid var(--line); border-radius:8px;
+            padding:14px 18px 14px 36px; margin:0 0 8px; font-size:14px; }
+  ol.refs li { margin-bottom:9px; line-height:1.5; }
+  ol.refs li:last-child { margin-bottom:0; }
+  ol.refs a { color:#2e5496; word-break:break-all; }
   .item { background:var(--card); border:1px solid var(--line); border-radius:8px;
           padding:14px 16px; margin-bottom:9px; }
   .item.done { border-left:3px solid var(--green); }
@@ -36,6 +47,7 @@
   .tag.full { background:#e4f1ec; color:var(--green); }
   .tag.partial { background:#fbf0d0; color:var(--amber); }
   .tag.none { background:#eceff1; color:var(--mute); }
+  .tag.phase { background:#1f3864; color:#fff; letter-spacing:.02em; }
   .opts { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
   .opts label { flex:1; min-width:88px; }
   .opts input { position:absolute; opacity:0; }
@@ -75,7 +87,7 @@
 <header>
   <div class="wrap">
     <h1>Software Engineering &amp; AI Ethics Design Principles</h1>
-    <p>Self-assessment for AI-assisted software. Companion to <i>AI for Software Engineering Quality and Productivity</i>.</p>
+    <p>Self-assessment for AI-assisted software. Ethics checked across the whole lifecycle, not audited at the end. Companion to <i>AI for Software Engineering Quality and Productivity</i>.</p>
     <div class="privacy">
       <b>Nothing you type leaves this page.</b> There is no server and no submission. The
       assessment runs in your browser, so you can use it on confidential systems. Export your
@@ -105,11 +117,47 @@
     No static analyser can judge these. Fairness cannot be read from an abstract syntax tree.
     They are properties of the system and its governance, and they need a human to attest to them.
   </p>
+  <div class="argue">
+    <b>These are not an end-of-project audit.</b>
+    Each badge shows the lifecycle phase at which the obligation <i>originates</i> &mdash; and most
+    cannot be discharged retrospectively. If fairness was never defined in requirements
+    (which groups matter, and what fairness means for this system) then there is nothing to test
+    for later, and a tick at the end is theatre. If explainability was not architected, it cannot
+    be added to a trained black box. If data provenance was not recorded when the data was
+    acquired, no audit can reconstruct it.
+    <br><br>
+    <b>Nine of the fifteen originate in Requirements.</b> Two thirds of the ethical obligations of
+    an AI system are incurred before a line of code is written. A team that begins its ethics work
+    at the testing phase has already failed most of them.
+    <br><br>
+    <span class="cite">Ethics is a design activity distributed across the development lifecycle,
+    not an audit performed upon its output <a href="#refs">[1, 2]</a>.</span>
+  </div>
   <div id="eth"></div>
 
   <h2>3 &middot; Design and Code Review Checklist <span class="n" id="n-rev"></span></h2>
   <p class="lead">The ten questions to answer before the design is signed off.</p>
   <div id="rev"></div>
+  <h2 id="refs">References</h2>
+  <p class="lead">
+    The lifecycle framing above &mdash; that ethical obligations are incurred at the phase in which
+    the corresponding design decision is taken, and cannot be discharged after it &mdash; is
+    developed at length in the following.
+  </p>
+  <ol class="refs">
+    <li>
+      Ramachandran, M. (2026) <i>Engineering Ethics of AI by Design: Principles, Practices, and
+      Frameworks for Responsible Artificial Intelligence.</i> Springer.
+      <a href="https://doi.org/10.1007/978-981-95-2909-4" target="_blank" rel="noopener">
+        https://doi.org/10.1007/978-981-95-2909-4</a>
+    </li>
+    <li>
+      Ramachandran, M. (2025) <i>AI Ethics by Design: Overview of AI Ethics and Integration of
+      Ethics at the Design Phase of AI Models and Systems.</i> Udemy course, Forti5 Technologies UK.
+      <a href="https://tinyurl.com/AI-Ethics-Design" target="_blank" rel="noopener">
+        https://tinyurl.com/AI-Ethics-Design</a>
+    </li>
+  </ol>
 </main>
 
 <div id="score">
@@ -126,14 +174,18 @@
 </div>
 
 <script>
-const SE = [["Correctness", "The system does what the requirements say, and this has been demonstrated, not assumed."], ["Simplicity (KISS)", "No component is more complicated than the problem demands."], ["Modularity", "The system is decomposed into units that can be understood and changed on their own."], ["Separation of Concerns", "Policy is separated from plumbing; business logic is not tangled with I/O."], ["High Cohesion", "Each module does one thing. Its parts belong together."], ["Low Coupling", "Modules depend on as little as possible, and through stable interfaces."], ["Abstraction", "Callers depend on interfaces, not on concrete details or magic values."], ["Encapsulation", "Internal state is hidden. Callers cannot reach in and corrupt it."], ["Reusability", "Common behaviour exists once. It is not regenerated or copied."], ["Extensibility", "New behaviour can be added without editing existing code (open/closed)."], ["Maintainability", "A competent engineer new to the code could change it safely."], ["Scalability", "The design holds under the load it will actually meet."], ["Reliability", "Failures are handled explicitly. Nothing is silently swallowed."], ["Performance Efficiency", "Resource use is proportionate and has been measured, not guessed."], ["Security by Design", "Security was designed in, not added afterwards. No hardcoded secrets, no injection paths."], ["Testability", "The code can be tested in isolation, and it is."], ["Consistency", "Naming, structure, and style are uniform across the codebase."], ["Traceability", "Every design element and every unit of code traces to a requirement."]], ETH = [["Fairness and Non-discrimination", "Performance has been measured across groups, not only in aggregate."], ["Transparency and Explainability", "The reasons for a decision can be given to the person it affects."], ["Accountability and Governance", "A named human is answerable for the system's decisions."], ["Privacy and Data Protection", "Personal data is minimised, protected, and lawfully processed."], ["Human Oversight", "A human can review, override, and stop the system's high-risk decisions."], ["Safety and Robustness", "The system behaves safely on inputs it was not trained or designed for."], ["Security and Resilience", "The system withstands adversarial input and recovers from attack."], ["Beneficence", "The system is intended to do good, and the benefit is evidenced."], ["Non-maleficence", "Foreseeable harms have been identified and mitigated."], ["Inclusiveness and Accessibility", "The system is usable by the range of people it serves."], ["Sustainability", "Environmental and resource costs are known and justified."], ["Legal and Regulatory Compliance", "Applicable law (e.g. EU AI Act, UK GDPR) has been identified and met."], ["Auditability and Traceability", "Datasets, model versions, and outputs are logged and can be audited."], ["Bias Detection and Mitigation", "Bias is tested for, on a schedule, and acted on when found."], ["Continuous Monitoring and Model Validation", "The model is monitored in production for drift and degradation."]], REV = ["Does the design satisfy functional and non-functional requirements?", "Is the architecture modular, cohesive, and loosely coupled?", "Are security and privacy controls built into the design?", "Can every design element be traced to requirements?", "Is the implementation maintainable, scalable, and testable?", "Are AI models fair, explainable, and free from unacceptable bias?", "Is human oversight provided for high-risk AI decisions?", "Are datasets and model outputs auditable and privacy-preserving?", "Does the solution comply with applicable AI regulations and organisational policies?", "Is continuous monitoring included to detect model drift and ethical risks?"], AUTO = {"Simplicity (KISS)": "full", "Modularity": "full", "Separation of Concerns": "partial", "High Cohesion": "full", "Low Coupling": "full", "Abstraction": "partial", "Encapsulation": "full", "Reusability": "partial", "Extensibility": "partial", "Maintainability": "full", "Reliability": "partial", "Security by Design": "partial", "Testability": "full", "Consistency": "full", "Traceability": "partial", "Correctness": "partial", "Scalability": "none", "Performance Efficiency": "none"};
+const SE = [["Correctness", "The system does what the requirements say, and this has been demonstrated, not assumed."], ["Simplicity (KISS)", "No component is more complicated than the problem demands."], ["Modularity", "The system is decomposed into units that can be understood and changed on their own."], ["Separation of Concerns", "Policy is separated from plumbing; business logic is not tangled with I/O."], ["High Cohesion", "Each module does one thing. Its parts belong together."], ["Low Coupling", "Modules depend on as little as possible, and through stable interfaces."], ["Abstraction", "Callers depend on interfaces, not on concrete details or magic values."], ["Encapsulation", "Internal state is hidden. Callers cannot reach in and corrupt it."], ["Reusability", "Common behaviour exists once. It is not regenerated or copied."], ["Extensibility", "New behaviour can be added without editing existing code (open/closed)."], ["Maintainability", "A competent engineer new to the code could change it safely."], ["Scalability", "The design holds under the load it will actually meet."], ["Reliability", "Failures are handled explicitly. Nothing is silently swallowed."], ["Performance Efficiency", "Resource use is proportionate and has been measured, not guessed."], ["Security by Design", "Security was designed in, not added afterwards. No hardcoded secrets, no injection paths."], ["Testability", "The code can be tested in isolation, and it is."], ["Consistency", "Naming, structure, and style are uniform across the codebase."], ["Traceability", "Every design element and every unit of code traces to a requirement."]], ETH = [["Fairness and Non-discrimination", "Requirements", "Define the groups and the fairness criterion in requirements. You cannot test for a property you never specified."], ["Transparency and Explainability", "Requirements / Design", "Architect for it. Explainability cannot be retrofitted to a trained black box."], ["Accountability and Governance", "Requirements / CD", "Name the answerable human early; enforce the sign-off at the release gate."], ["Privacy and Data Protection", "Requirements / Design", "Data minimisation is a design decision. Once personal data is collected, it cannot be un-collected."], ["Human Oversight", "Requirements / Design", "Decide where a human must be in the loop, design the override, and verify it still works in production."], ["Safety and Robustness", "Design / Testing", "Design for out-of-distribution inputs; test them explicitly."], ["Security and Resilience", "Design / Implementation / Testing", "Threat-model at design; test adversarially; monitor in operation."], ["Beneficence", "Requirements", "State the intended good and its measure in requirements, or you cannot show it was achieved."], ["Non-maleficence", "Requirements", "Hazard analysis belongs in requirements. Harms not foreseen are not mitigated."], ["Inclusiveness and Accessibility", "Requirements", "Identify the range of people served before you design for them."], ["Sustainability", "Design", "Model size and compute are design choices whose cost persists for the system's life."], ["Legal and Regulatory Compliance", "Requirements / CD", "Identify the applicable law and risk tier at the outset; assess conformity before release."], ["Auditability and Traceability", "Design / Implementation / CD / Ops", "Provenance must be recorded as it is created. It cannot be reconstructed later."], ["Bias Detection and Mitigation", "Testing / Ops", "Test for bias before release, and again on a schedule: data drifts, and so does bias."], ["Continuous Monitoring and Validation", "CD / Ops", "Build the monitoring before the system ships. Drift is detected only by what is watching."]], REV = ["Does the design satisfy functional and non-functional requirements?", "Is the architecture modular, cohesive, and loosely coupled?", "Are security and privacy controls built into the design?", "Can every design element be traced to requirements?", "Is the implementation maintainable, scalable, and testable?", "Are AI models fair, explainable, and free from unacceptable bias?", "Is human oversight provided for high-risk AI decisions?", "Are datasets and model outputs auditable and privacy-preserving?", "Does the solution comply with applicable AI regulations and organisational policies?", "Is continuous monitoring included to detect model drift and ethical risks?"], AUTO = {"Simplicity (KISS)": "full", "Modularity": "full", "Separation of Concerns": "partial", "High Cohesion": "full", "Low Coupling": "full", "Abstraction": "partial", "Encapsulation": "full", "Reusability": "partial", "Extensibility": "partial", "Maintainability": "full", "Reliability": "partial", "Security by Design": "partial", "Testability": "full", "Consistency": "full", "Traceability": "partial", "Correctness": "partial", "Scalability": "none", "Performance Efficiency": "none"};
 const TAGNAME = {full:"MEASURED", partial:"PARTIAL", none:"JUDGEMENT"};
 
 function render(list, host, prefix, withTags) {
   document.getElementById(host).innerHTML = list.map((it, i) => {
-    const [t, d] = Array.isArray(it) ? it : [it, ""];
+    let t, d, phase = null;
+    if (Array.isArray(it) && it.length === 3) { [t, phase, d] = it; }
+    else if (Array.isArray(it)) { [t, d] = it; }
+    else { t = it; d = ""; }
     const lvl = withTags ? (AUTO[t] || "none") : null;
-    const tag = lvl ? `<span class="tag ${lvl}">${TAGNAME[lvl]}</span>` : "";
+    let tag = lvl ? `<span class="tag ${lvl}">${TAGNAME[lvl]}</span>` : "";
+    if (phase) tag = `<span class="tag phase">${phase}</span>`;
     const id = prefix + i;
     return `<div class="item" id="i-${id}">
       <div class="t">${t}${tag}</div>
