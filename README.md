@@ -5,6 +5,51 @@ Two tools, both pure Python standard library: **no pip, no dependencies, no data
 
 ---
 
+## Try it in 30 seconds
+
+```bash
+git clone https://github.com/Muthuuk/ai-se-quality.git
+cd ai-se-quality
+python3 aiqa.py analyse examples/
+```
+
+`examples/` holds what a model actually produces when asked for *"an order system"* and
+*"a payment service"*. The code compiles. It reads well. It would pass most code reviews.
+
+Here is what `aiqa` says about it:
+
+```
+HIGH COHESION
+  HIGH   order_service.py:7 class OrderManager
+         LCOM4 = 3: the methods form 3 unconnected groups.
+         This is 3 responsibilities in one class - split it.
+
+SECURITY BY DESIGN
+  HIGH   payment.py:5 API_KEY      a credential is hardcoded in the source
+  HIGH   payment.py:41             shell=True passes the command to a shell - injection risk
+  HIGH   payment.py:44             eval() executes arbitrary code
+
+AI RISK
+  HIGH   imports 'requestz', which is neither in the standard library, nor installed,
+         nor part of this project - a model may have invented it
+
+TESTING QUALITY
+  3 test(s), 1 assertion(s) (0.3 per test)
+  McCabe floor: 20 independent paths need 20 tests for full branch coverage
+  Test adequacy: 0.15  (essentially untested)
+  1 test(s) assert nothing
+
+SE principles: FAIL - 10 high-severity violation(s) must be addressed
+```
+
+A reviewer reads that `OrderManager` class and sees four short, tidy methods.
+**LCOM4 sees three groups that share no state** — orders, email, logging.
+It is three classes wearing one name.
+
+That is the argument for the tool, in one command.
+
+---
+
 ## 1. Design principles self-assessment
 
 **→ [Open the checklist](https://muthuuk.github.io/ai-se-quality/)**
@@ -37,13 +82,34 @@ provenance was not recorded when the data was acquired, no audit can reconstruct
 
 ## 2. `aiqa` — assess AI-generated code
 
+**The problem it solves.** A model writes code in seconds. The trouble is that the code is
+*plausible*: it compiles, it reads like something a person would write, and it is often
+structurally wrong in ways review does not catch. `aiqa` measures it against the design
+principles the discipline actually holds it to, and says where it fails — with line numbers.
+
+### Three ways to run it
+
 ```bash
+# 1. On your own code
 python3 aiqa.py analyse src/
-python3 aiqa.py analyse src/ --fail-on high      # CI gate: exit 1 on a violation
+
+# 2. As a CI gate - exit code 1 fails the build on a high-severity violation
+python3 aiqa.py analyse src/ --fail-on high
+
+# 3. Machine-readable, for a dashboard or a report
 python3 aiqa.py analyse src/ --json report.json
 ```
 
-Or in Colab, with nothing to install: **[open the notebook](aiqa_colab.ipynb)**.
+**In a notebook, with nothing to install at all:** [open `aiqa_colab.ipynb` in Colab](aiqa_colab.ipynb).
+Run the cells top to bottom; the tool writes itself into the session.
+
+**As a library:**
+
+```python
+import aiqa
+issues = aiqa.run("src/")
+[i for i in issues if i.kind == "high"]
+```
 
 ### What it measures
 
