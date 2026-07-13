@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SE and AI Ethics Design Principles &mdash; Self-Assessment</title>
+<style>
+  :root {
+    --navy:#1f3864; --blue:#2e5496; --ink:#1a2a36; --mute:#5a6b78;
+    --line:#d5dee6; --bg:#f7f9fb; --card:#fff;
+    --green:#1b7a5a; --amber:#b9822a; --red:#c0392b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { background:var(--navy); color:#fff; padding:34px 20px 26px; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+  header h1 { margin:0 0 6px; font-size:28px; letter-spacing:-.01em; }
+  header p { margin:0; color:#b9cbe6; font-size:15px; }
+  .privacy { margin-top:16px; background:rgba(255,255,255,.09); border-left:3px solid #7fd1c0;
+             padding:10px 14px; font-size:14px; color:#dbe8f5; border-radius:0 6px 6px 0; }
+  main { padding:26px 0 60px; }
+  .meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:0 0 24px; }
+  .meta input { width:100%; padding:9px 11px; border:1px solid var(--line);
+                border-radius:6px; font-size:14px; background:var(--card); }
+  h2 { font-size:20px; color:var(--navy); margin:34px 0 4px; }
+  h2 .n { color:var(--mute); font-weight:400; font-size:15px; margin-left:8px; }
+  .lead { color:var(--mute); font-size:14.5px; margin:0 0 14px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:8px;
+          padding:14px 16px; margin-bottom:9px; }
+  .item.done { border-left:3px solid var(--green); }
+  .item .t { font-weight:600; font-size:15.5px; }
+  .item .d { color:var(--mute); font-size:14px; margin-top:2px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em;
+         padding:2px 7px; border-radius:99px; margin-left:8px; vertical-align:2px; }
+  .tag.full { background:#e4f1ec; color:var(--green); }
+  .tag.partial { background:#fbf0d0; color:var(--amber); }
+  .tag.none { background:#eceff1; color:var(--mute); }
+  .opts { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .opts label { flex:1; min-width:88px; }
+  .opts input { position:absolute; opacity:0; }
+  .opts span { display:block; text-align:center; padding:7px 4px; border:1px solid var(--line);
+               border-radius:6px; font-size:13.5px; cursor:pointer; background:#fbfcfd;
+               user-select:none; }
+  .opts input:checked + span { color:#fff; font-weight:600; border-color:transparent; }
+  .v-yes  input:checked + span { background:var(--green); }
+  .v-part input:checked + span { background:var(--amber); }
+  .v-no   input:checked + span { background:var(--red); }
+  .v-na   input:checked + span { background:var(--mute); }
+  .note { width:100%; margin-top:8px; padding:7px 10px; border:1px dashed var(--line);
+          border-radius:6px; font-size:13.5px; font-family:inherit; resize:vertical; min-height:0;
+          display:none; }
+  .item.needs-note .note { display:block; }
+  #score { position:sticky; bottom:0; background:var(--card); border-top:2px solid var(--navy);
+           padding:14px 0; margin-top:30px; box-shadow:0 -3px 14px rgba(0,0,0,.07); }
+  .sgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; align-items:center; }
+  .sbox b { display:block; font-size:24px; color:var(--navy); }
+  .sbox span { font-size:12.5px; color:var(--mute); }
+  .bar { height:9px; background:#eceff1; border-radius:99px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--green); width:0; transition:width .25s; }
+  .btns { display:flex; gap:8px; justify-content:flex-end; }
+  button { padding:10px 16px; border:0; border-radius:7px; font-size:14px; font-weight:600;
+           cursor:pointer; background:var(--navy); color:#fff; }
+  button.ghost { background:#eceff1; color:var(--ink); }
+  button:hover { opacity:.9; }
+  @media (max-width:760px){ .meta,.sgrid{grid-template-columns:1fr;} }
+  @media print {
+    header,#score,.btns,.opts span{ box-shadow:none; }
+    .opts input:not(:checked) + span { display:none; }
+    body{background:#fff;} .item{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Software Engineering &amp; AI Ethics Design Principles</h1>
+    <p>Self-assessment for AI-assisted software. Companion to <i>AI for Software Engineering Quality and Productivity</i>.</p>
+    <div class="privacy">
+      <b>Nothing you type leaves this page.</b> There is no server and no submission. The
+      assessment runs in your browser, so you can use it on confidential systems. Export your
+      report with the buttons at the bottom.
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="meta">
+    <input id="m-sys" placeholder="System / component assessed">
+    <input id="m-who" placeholder="Assessed by">
+    <input id="m-date" type="date">
+  </div>
+
+  <h2>1 &middot; Software Engineering Design Principles <span class="n" id="n-se"></span></h2>
+  <p class="lead">
+    Tags show what <b>aiqa</b> can measure for you from the source:
+    <span class="tag full">MEASURED</span> it reports on this directly &middot;
+    <span class="tag partial">PARTIAL</span> it detects patterns, not proof &middot;
+    <span class="tag none">JUDGEMENT</span> it cannot see this &mdash; only you can.
+  </p>
+  <div id="se"></div>
+
+  <h2>2 &middot; AI Ethics Principles <span class="n" id="n-eth"></span></h2>
+  <p class="lead">
+    No static analyser can judge these. Fairness cannot be read from an abstract syntax tree.
+    They are properties of the system and its governance, and they need a human to attest to them.
+  </p>
+  <div id="eth"></div>
+
+  <h2>3 &middot; Design and Code Review Checklist <span class="n" id="n-rev"></span></h2>
+  <p class="lead">The ten questions to answer before the design is signed off.</p>
+  <div id="rev"></div>
+</main>
+
+<div id="score">
+  <div class="wrap sgrid">
+    <div class="sbox"><b id="s-pct">0%</b><span>Overall</span>
+      <div class="bar"><i id="s-bar"></i></div></div>
+    <div class="sbox"><b id="s-yes">0</b><span>Met</span></div>
+    <div class="sbox"><b id="s-gap">0</b><span>Gaps (partial or no)</span></div>
+    <div class="btns">
+      <button class="ghost" onclick="window.print()">Print / PDF</button>
+      <button onclick="save()">Download report</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SE = [["Correctness", "The system does what the requirements say, and this has been demonstrated, not assumed."], ["Simplicity (KISS)", "No component is more complicated than the problem demands."], ["Modularity", "The system is decomposed into units that can be understood and changed on their own."], ["Separation of Concerns", "Policy is separated from plumbing; business logic is not tangled with I/O."], ["High Cohesion", "Each module does one thing. Its parts belong together."], ["Low Coupling", "Modules depend on as little as possible, and through stable interfaces."], ["Abstraction", "Callers depend on interfaces, not on concrete details or magic values."], ["Encapsulation", "Internal state is hidden. Callers cannot reach in and corrupt it."], ["Reusability", "Common behaviour exists once. It is not regenerated or copied."], ["Extensibility", "New behaviour can be added without editing existing code (open/closed)."], ["Maintainability", "A competent engineer new to the code could change it safely."], ["Scalability", "The design holds under the load it will actually meet."], ["Reliability", "Failures are handled explicitly. Nothing is silently swallowed."], ["Performance Efficiency", "Resource use is proportionate and has been measured, not guessed."], ["Security by Design", "Security was designed in, not added afterwards. No hardcoded secrets, no injection paths."], ["Testability", "The code can be tested in isolation, and it is."], ["Consistency", "Naming, structure, and style are uniform across the codebase."], ["Traceability", "Every design element and every unit of code traces to a requirement."]], ETH = [["Fairness and Non-discrimination", "Performance has been measured across groups, not only in aggregate."], ["Transparency and Explainability", "The reasons for a decision can be given to the person it affects."], ["Accountability and Governance", "A named human is answerable for the system's decisions."], ["Privacy and Data Protection", "Personal data is minimised, protected, and lawfully processed."], ["Human Oversight", "A human can review, override, and stop the system's high-risk decisions."], ["Safety and Robustness", "The system behaves safely on inputs it was not trained or designed for."], ["Security and Resilience", "The system withstands adversarial input and recovers from attack."], ["Beneficence", "The system is intended to do good, and the benefit is evidenced."], ["Non-maleficence", "Foreseeable harms have been identified and mitigated."], ["Inclusiveness and Accessibility", "The system is usable by the range of people it serves."], ["Sustainability", "Environmental and resource costs are known and justified."], ["Legal and Regulatory Compliance", "Applicable law (e.g. EU AI Act, UK GDPR) has been identified and met."], ["Auditability and Traceability", "Datasets, model versions, and outputs are logged and can be audited."], ["Bias Detection and Mitigation", "Bias is tested for, on a schedule, and acted on when found."], ["Continuous Monitoring and Model Validation", "The model is monitored in production for drift and degradation."]], REV = ["Does the design satisfy functional and non-functional requirements?", "Is the architecture modular, cohesive, and loosely coupled?", "Are security and privacy controls built into the design?", "Can every design element be traced to requirements?", "Is the implementation maintainable, scalable, and testable?", "Are AI models fair, explainable, and free from unacceptable bias?", "Is human oversight provided for high-risk AI decisions?", "Are datasets and model outputs auditable and privacy-preserving?", "Does the solution comply with applicable AI regulations and organisational policies?", "Is continuous monitoring included to detect model drift and ethical risks?"], AUTO = {"Simplicity (KISS)": "full", "Modularity": "full", "Separation of Concerns": "partial", "High Cohesion": "full", "Low Coupling": "full", "Abstraction": "partial", "Encapsulation": "full", "Reusability": "partial", "Extensibility": "partial", "Maintainability": "full", "Reliability": "partial", "Security by Design": "partial", "Testability": "full", "Consistency": "full", "Traceability": "partial", "Correctness": "partial", "Scalability": "none", "Performance Efficiency": "none"};
+const TAGNAME = {full:"MEASURED", partial:"PARTIAL", none:"JUDGEMENT"};
+
+function render(list, host, prefix, withTags) {
+  document.getElementById(host).innerHTML = list.map((it, i) => {
+    const [t, d] = Array.isArray(it) ? it : [it, ""];
+    const lvl = withTags ? (AUTO[t] || "none") : null;
+    const tag = lvl ? `<span class="tag ${lvl}">${TAGNAME[lvl]}</span>` : "";
+    const id = prefix + i;
+    return `<div class="item" id="i-${id}">
+      <div class="t">${t}${tag}</div>
+      ${d ? `<div class="d">${d}</div>` : ""}
+      <div class="opts">
+        <label class="v-yes"><input type="radio" name="${id}" value="yes"  onchange="mark('${id}')"><span>Met</span></label>
+        <label class="v-part"><input type="radio" name="${id}" value="part" onchange="mark('${id}')"><span>Partial</span></label>
+        <label class="v-no"><input type="radio" name="${id}" value="no"   onchange="mark('${id}')"><span>Not met</span></label>
+        <label class="v-na"><input type="radio" name="${id}" value="na"   onchange="mark('${id}')"><span>N/A</span></label>
+      </div>
+      <textarea class="note" id="n-${id}" placeholder="Evidence, or what you will do about it"></textarea>
+    </div>`;
+  }).join("");
+}
+
+function mark(id) {
+  const v = document.querySelector(`input[name="${id}"]:checked`).value;
+  const el = document.getElementById("i-" + id);
+  el.classList.toggle("done", v === "yes" || v === "na");
+  el.classList.toggle("needs-note", v === "part" || v === "no");
+  tally();
+}
+
+function answers() {
+  const out = [];
+  const push = (list, prefix, section) => list.forEach((it, i) => {
+    const t = Array.isArray(it) ? it[0] : it;
+    const el = document.querySelector(`input[name="${prefix}${i}"]:checked`);
+    const note = (document.getElementById(`n-${prefix}${i}`) || {}).value || "";
+    out.push({section, principle: t, answer: el ? el.value : null, note});
+  });
+  push(SE, "se", "Software Engineering Design Principles");
+  push(ETH, "eth", "AI Ethics Principles");
+  push(REV, "rev", "Design and Code Review Checklist");
+  return out;
+}
+
+function tally() {
+  const a = answers();
+  const scored = a.filter(x => x.answer && x.answer !== "na");
+  const yes = scored.filter(x => x.answer === "yes").length;
+  const part = scored.filter(x => x.answer === "part").length;
+  const gaps = scored.filter(x => x.answer !== "yes").length;
+  const pct = scored.length ? Math.round(100 * (yes + part * 0.5) / scored.length) : 0;
+  document.getElementById("s-pct").textContent = pct + "%";
+  document.getElementById("s-yes").textContent = yes;
+  document.getElementById("s-gap").textContent = gaps;
+  const bar = document.getElementById("s-bar");
+  bar.style.width = pct + "%";
+  bar.style.background = pct >= 80 ? "#1b7a5a" : pct >= 50 ? "#b9822a" : "#c0392b";
+  const counts = (p) => {
+    const n = a.filter(x => x.section.startsWith(p) && x.answer).length;
+    const tot = a.filter(x => x.section.startsWith(p)).length;
+    return `${n} / ${tot}`;
+  };
+  document.getElementById("n-se").textContent = counts("Software");
+  document.getElementById("n-eth").textContent = counts("AI Ethics");
+  document.getElementById("n-rev").textContent = counts("Design and Code");
+}
+
+function save() {
+  const a = answers();
+  const scored = a.filter(x => x.answer && x.answer !== "na");
+  const yes = scored.filter(x => x.answer === "yes").length;
+  const pct = scored.length ? Math.round(100 * (yes + scored.filter(x=>x.answer==="part").length * 0.5) / scored.length) : 0;
+  const L = [];
+  L.push("SOFTWARE ENGINEERING AND AI ETHICS DESIGN PRINCIPLES");
+  L.push("Self-assessment report");
+  L.push("");
+  L.push("System:      " + (document.getElementById("m-sys").value || "-"));
+  L.push("Assessed by: " + (document.getElementById("m-who").value || "-"));
+  L.push("Date:        " + (document.getElementById("m-date").value || new Date().toISOString().slice(0,10)));
+  L.push("");
+  L.push(`Score: ${pct}%   (${yes} met, ${scored.length - yes} gaps, of ${scored.length} applicable)`);
+  L.push("=".repeat(72));
+  let sec = "";
+  const LBL = {yes:"MET    ", part:"PARTIAL", no:"NOT MET", na:"N/A    "};
+  a.forEach(x => {
+    if (x.section !== sec) { sec = x.section; L.push(""); L.push(sec.toUpperCase()); L.push("-".repeat(72)); }
+    L.push(`[${LBL[x.answer] || "  ---  "}]  ${x.principle}`);
+    if (x.note) L.push(`            note: ${x.note}`);
+  });
+  L.push("");
+  L.push("=".repeat(72));
+  L.push("Generated in-browser. No data was transmitted.");
+  L.push("Companion to: AI for Software Engineering Quality and Productivity (Elsevier).");
+  const blob = new Blob([L.join("\n")], {type: "text/plain"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "se-ai-ethics-assessment.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+render(SE, "se", "se", true);
+render(ETH, "eth", "eth", false);
+render(REV, "rev", "rev", false);
+document.getElementById("m-date").value = new Date().toISOString().slice(0, 10);
+tally();
+</script>
+</body>
+</html>
